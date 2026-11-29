@@ -5,7 +5,7 @@ from database import Base, engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from router import appointments, auth, doctors, reviews, schedules
+from router import appointments, auth, chat, doctors, reviews, schedules
 
 # if os.getenv("USE_CREATE_ALL", "false").lower() == "true":
 Base.metadata.create_all(bind=engine)  # creates the database tables
@@ -37,6 +37,7 @@ app.include_router(doctors.router)
 app.include_router(schedules.router)
 app.include_router(appointments.router)
 app.include_router(reviews.router)
+app.include_router(chat.router)
 
 
 @app.get("/")
