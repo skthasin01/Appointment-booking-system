@@ -24,6 +24,19 @@ router = APIRouter(
     tags=["AI Chat Assistant"],
 )
 
+GREETING_WORDS = {
+    "hi",
+    "hello",
+    "hey",
+    "salam",
+    "assalamu alaikum",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "thanks",
+    "thank you",
+}
+
 EMERGENCY_KEYWORDS = (
     "chest pain",
     "shortness of breath",
@@ -39,7 +52,6 @@ EMERGENCY_KEYWORDS = (
     "severe trauma",
     "severe injury",
     "severe infection",
-    "severe allergic reaction",
     "severe asthma attack",
     "severe seizure",
     "severe poisoning",
@@ -114,8 +126,8 @@ SYMPTOM_TO_SPECIALTY = {
         "paralysis",
         "stroke",
         "epilepsy",
-        "Parkinson's disease",
-        "Alzheimer's disease",
+        "parkinson's disease",
+        "alzheimer's disease",
     ),
     "Dermatology": (
         "rash",
@@ -183,7 +195,19 @@ SYMPTOM_TO_SPECIALTY = {
 def fallback_recommendation(
     message: str, doctors: list[models.Doctor]
 ) -> AIRecommendation:
-    text = message.lower()
+    text = message.lower().strip()
+
+    if text.rstrip("!?., ") in GREETING_WORDS:
+        return AIRecommendation(
+            reply=(
+                "Hello! I'm your clinic assistant. Tell me what symptoms or health concerns "
+                "you're experiencing, and I'll help suggest the right specialist from our clinic."
+            ),
+            recommended_specialty=None,
+            doctor_ids=[],
+            is_emergency=False,
+        )
+
     is_emergency = any(k in text for k in EMERGENCY_KEYWORDS)
 
     if is_emergency:
@@ -199,7 +223,7 @@ def fallback_recommendation(
 
     matched_specialty = None
     for specialty, keywords in SYMPTOM_TO_SPECIALTY.items():
-        if any(word in text for word in keywords):
+        if any(word.lower() in text for word in keywords):
             matched_specialty = specialty
             break
 
@@ -296,10 +320,11 @@ Listen to the patient's symptoms, ask brief clarifying questions if needed,
 and recommend the most suitable doctor(s) ONLY from the clinic's available doctor list below.
 
 Rules:
-1. NEVER diagnose conditions or prescribe medications. Include a brief reminder that this is not medical advice.
+1. NEVER diagnose conditions or prescribe medications. Include a brief reminder that this is not medical advice when discussing symptoms.
 2. If the patient describes emergency symptoms (severe chest pain, difficulty breathing, stroke signs, heavy bleeding, unconsciousness), set "is_emergency": true and advise calling emergency services immediately.
 3. Only return doctor_ids that exist in the list below. If no doctor matches the specialty, return "doctor_ids": [] and explain politely.
-4. You MUST respond ONLY with a valid JSON object matching this exact schema:
+4. For greetings (like "hello", "hi") or general clinic questions, reply warmly and ask how you can help with symptoms or finding a doctor, with "recommended_specialty": null and "doctor_ids": []. Politely redirect off-topic questions back to clinic assistance.
+5. You MUST respond ONLY with a valid JSON object matching this exact schema:
 {{
   "reply": "your helpful response string",
   "recommended_specialty": "Neurology or null",
