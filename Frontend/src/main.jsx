@@ -14,7 +14,10 @@ createRoot(document.getElementById('root')).render(
         <ThemeProvider>
             <AuthProvider>
                 <RouterProvider router={router} />
-                <Toaster position='top-right' />
+                <Toaster
+                    position='top-right'
+                    toastOptions={{ className: 'font-mulish text-sm' }}
+                />
             </AuthProvider>
         </ThemeProvider>
     </StrictMode>,

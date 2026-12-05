@@ -3,16 +3,16 @@ import toast from 'react-hot-toast'
 import { Link, NavLink, useNavigate } from 'react-router'
 
 import {
-    PiCalendarDotThin,
-    PiGridFourThin,
-    PiKeyholeThin,
-    PiListThin,
-    PiMoonThin,
-    PiSignOutThin,
-    PiSunThin,
-    PiUserCircleThin,
-    PiUsersThreeThin,
-    PiXThin,
+    PiCalendarDots,
+    PiGridFourLight,
+    PiList,
+    PiLockKey,
+    PiMoon,
+    PiSignOut,
+    PiSun,
+    PiUser,
+    PiUsersThree,
+    PiX,
 } from 'react-icons/pi'
 import logoDark from '../../assets/appointease-logo-dark.svg'
 import logoLight from '../../assets/appointease-logo.svg'
@@ -69,22 +69,22 @@ const Navbar = () => {
                   {
                       name: 'Admin Dashboard',
                       path: '/admin',
-                      icon: PiGridFourThin,
+                      icon: PiGridFourLight,
                   },
                   {
                       name: 'Users',
                       path: '/admin/users',
-                      icon: PiUsersThreeThin,
+                      icon: PiUsersThree,
                   },
                   {
                       name: 'Profile',
                       path: getProfilePath(role),
-                      icon: PiUserCircleThin,
+                      icon: PiUser,
                   },
                   {
                       name: 'Change Password',
                       path: getChangePasswordPath(role),
-                      icon: PiKeyholeThin,
+                      icon: PiLockKey,
                   },
               ]
             : role === 'doctor'
@@ -92,39 +92,39 @@ const Navbar = () => {
                     {
                         name: 'Doctor Dashboard',
                         path: '/doctor',
-                        icon: PiGridFourThin,
+                        icon: PiGridFourLight,
                     },
                     {
                         name: 'My Appointments',
                         path: '/my-appointments',
-                        icon: PiCalendarDotThin,
+                        icon: PiCalendarDots,
                     },
                     {
                         name: 'Profile',
                         path: getProfilePath(role),
-                        icon: PiUserCircleThin,
+                        icon: PiUser,
                     },
                     {
                         name: 'Change Password',
                         path: getChangePasswordPath(role),
-                        icon: PiKeyholeThin,
+                        icon: PiLockKey,
                     },
                 ]
               : [
                     {
                         name: 'My Appointments',
                         path: '/my-appointments',
-                        icon: PiCalendarDotThin,
+                        icon: PiCalendarDots,
                     },
                     {
                         name: 'Profile',
                         path: getProfilePath(role),
-                        icon: PiUserCircleThin,
+                        icon: PiUser,
                     },
                     {
                         name: 'Change Password',
                         path: getChangePasswordPath(role),
-                        icon: PiKeyholeThin,
+                        icon: PiLockKey,
                     },
                 ]
 
@@ -176,9 +176,9 @@ const Navbar = () => {
                             className='btn btn-sm btn-ghost btn-square text-base-content/75 hover:bg-base-100/70 hover:text-primary'
                         >
                             {theme === 'dark' ? (
-                                <PiSunThin size={20} className='text-warning' />
+                                <PiSun size={20} className='text-warning' />
                             ) : (
-                                <PiMoonThin size={20} />
+                                <PiMoon size={20} />
                             )}
                         </button>
 
@@ -213,7 +213,7 @@ const Navbar = () => {
                                             className='space-y-1 hover:bg-primary/10 transition-colors duration-200 ease-in-out'
                                         >
                                             <Link to={link.path}>
-                                                <link.icon size={20} />
+                                                <link.icon size={16} />
                                                 {link.name}
                                             </Link>
                                         </li>
@@ -224,7 +224,7 @@ const Navbar = () => {
                                             onClick={handleLogout}
                                             className='text-error transition-colors duration-200 ease-in-out hover:bg-error/10'
                                         >
-                                            <PiSignOutThin size={20} />
+                                            <PiSignOut size={16} />
                                             Sign Out
                                         </button>
                                     </li>
@@ -256,9 +256,9 @@ const Navbar = () => {
                         className='btn btn-sm btn-ghost btn-square text-base-content/75 hover:bg-base-100/70 hover:text-primary ml-4'
                     >
                         {theme === 'dark' ? (
-                            <PiSunThin size={24} className='text-warning' />
+                            <PiSun size={24} className='text-warning' />
                         ) : (
-                            <PiMoonThin size={24} />
+                            <PiMoon size={24} />
                         )}
                     </button>
 
@@ -268,11 +268,7 @@ const Navbar = () => {
                         aria-label='Toggle navigation'
                         className='btn btn-ghost btn-square'
                     >
-                        {isOpen ? (
-                            <PiXThin size={24} />
-                        ) : (
-                            <PiListThin size={24} />
-                        )}
+                        {isOpen ? <PiX size={24} /> : <PiList size={24} />}
                     </button>
                 </div>
             </nav>
@@ -317,7 +313,7 @@ const Navbar = () => {
                                     onClick={handleLogout}
                                     className='rounded-lg text-error hover:bg-error/10'
                                 >
-                                    <PiSignOutThin size={20} />
+                                    <PiSignOut size={16} />
                                     Sign Out
                                 </button>
                             </li>
