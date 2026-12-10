@@ -1,132 +1,5 @@
-// import { useState } from 'react';
-// import { Link } from 'react-router';
-// import {
-//   FaCalendarAlt,
-//   FaClock,
-//   FaPrescriptionBottle,
-//   FaStickyNote,
-// } from 'react-icons/fa';
-
-// import DoctorAvatar from '../doctors/DoctorAvatar';
-// import AppointmentStatusBadge from './AppointmentStatusBadge';
-// import { formatDate, formatTimeRange } from '../../utils/formatDate';
-
-// /**
-//  * `doctor` may be undefined while it is still loading (or if it was deleted).
-//  * Pass `onCancel` to show a cancel action (with an inline confirmation step).
-//  */
-// const AppointmentCard = ({ appointment, doctor, onCancel, cancelling }) => {
-//   const [confirming, setConfirming] = useState(false);
-//   const doctorName = doctor?.name || `Doctor #${appointment.doctor_id}`;
-
-//   return (
-//     <article className="card border border-base-300 bg-base-100 shadow-sm">
-//       <div className="card-body gap-4 p-5">
-//         <div className="flex items-start justify-between gap-3">
-//           <div className="flex min-w-0 items-center gap-3">
-//             <DoctorAvatar name={doctorName} imageUrl={doctor?.image_url} size="sm" />
-//             <div className="min-w-0">
-//               <Link
-//                 to={`/doctors/${appointment.doctor_id}`}
-//                 className="block truncate font-semibold text-base-content hover:text-primary"
-//               >
-//                 {doctorName}
-//               </Link>
-//               <p className="truncate text-xs text-base-content/60">
-//                 {doctor?.specialty || 'Appointment'} · #{appointment.id}
-//               </p>
-//             </div>
-//           </div>
-//           <AppointmentStatusBadge status={appointment.status} />
-//         </div>
-
-//         <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-xl bg-base-200 px-4 py-3 text-sm text-base-content/70">
-//           <span className="inline-flex items-center gap-2">
-//             <FaCalendarAlt className="text-primary" />
-//             {formatDate(appointment.appointment_date)}
-//           </span>
-//           <span className="inline-flex items-center gap-2">
-//             <FaClock className="text-primary" />
-//             {formatTimeRange(appointment.start_time, appointment.end_time)}
-//           </span>
-//         </div>
-
-//         {(appointment.notes?.trim() || appointment.prescription_notes?.trim()) && (
-//           <div className="grid gap-3 sm:grid-cols-2">
-//             {appointment.notes?.trim() && (
-//               <div className="rounded-xl bg-base-200 p-4">
-//                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-base-content/50">
-//                   <FaStickyNote />
-//                   Your notes
-//                 </p>
-//                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-base-content/70">
-//                   {appointment.notes}
-//                 </p>
-//               </div>
-//             )}
-
-//             {appointment.prescription_notes?.trim() && (
-//               <div className="rounded-xl border border-success/30 bg-success/10 p-4">
-//                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-success">
-//                   <FaPrescriptionBottle />
-//                   Prescription
-//                 </p>
-//                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-base-content/80">
-//                   {appointment.prescription_notes}
-//                 </p>
-//               </div>
-//             )}
-//           </div>
-//         )}
-
-//         {onCancel && (
-//           <div className="flex justify-end gap-2 border-t border-base-300 pt-4">
-//             {confirming ? (
-//               <>
-//                 <span className="mr-auto self-center text-sm text-base-content/70">
-//                   Cancel this appointment?
-//                 </span>
-//                 <button
-//                   type="button"
-//                   onClick={() => setConfirming(false)}
-//                   disabled={cancelling}
-//                   className="btn btn-ghost btn-sm"
-//                 >
-//                   Keep
-//                 </button>
-//                 <button
-//                   type="button"
-//                   onClick={() => onCancel(appointment)}
-//                   disabled={cancelling}
-//                   className="btn btn-error btn-sm"
-//                 >
-//                   {cancelling ? (
-//                     <span className="loading loading-spinner loading-xs" />
-//                   ) : (
-//                     'Yes, cancel'
-//                   )}
-//                 </button>
-//               </>
-//             ) : (
-//               <button
-//                 type="button"
-//                 onClick={() => setConfirming(true)}
-//                 className="btn btn-ghost btn-sm text-error"
-//               >
-//                 Cancel appointment
-//               </button>
-//             )}
-//           </div>
-//         )}
-//       </div>
-//     </article>
-//   );
-// };
-
-// export default AppointmentCard;
-
 import { useState } from 'react'
-import { FaTimesCircle } from 'react-icons/fa'
+import { FaEdit, FaStar, FaTimesCircle } from 'react-icons/fa'
 import { Link } from 'react-router'
 
 import {
@@ -142,8 +15,16 @@ import AppointmentStatusBadge from './AppointmentStatusBadge'
 /**
  * `doctor` may be undefined while it is still loading (or if it was deleted).
  * Pass `onCancel` to show a cancel action (with an inline confirmation step).
+ * Pass `onReview` (and optional `review`) on completed appointments to let patients rate their visit.
  */
-const AppointmentCard = ({ appointment, doctor, onCancel, cancelling }) => {
+const AppointmentCard = ({
+    appointment,
+    doctor,
+    onCancel,
+    cancelling,
+    review,
+    onReview,
+}) => {
     const [confirming, setConfirming] = useState(false)
     const doctorName =
         doctor?.name ||
@@ -242,6 +123,36 @@ const AppointmentCard = ({ appointment, doctor, onCancel, cancelling }) => {
                     </div>
                 )}
 
+                {/* Submitted Review Preview */}
+                {review && (
+                    <div className='rounded-xl border border-warning/25 bg-warning/5 p-3.5 font-mulish'>
+                        <div className='flex items-center justify-between gap-2'>
+                            <span className='inline-flex items-center gap-1.5 font-outfit text-xs font-bold text-base-content'>
+                                <FaStar className='text-warning' />
+                                Your rating:{' '}
+                                {Number(review.rating ?? 0).toFixed(1)} / 5
+                            </span>
+                            {onReview && (
+                                <button
+                                    type='button'
+                                    onClick={() =>
+                                        onReview(appointment, review)
+                                    }
+                                    className='btn btn-ghost btn-xs rounded-lg font-outfit text-primary hover:bg-primary/10'
+                                >
+                                    <FaEdit className='text-[11px]' />
+                                    Edit review
+                                </button>
+                            )}
+                        </div>
+                        {review.comment && (
+                            <p className='mt-1.5 line-clamp-2 text-xs leading-relaxed text-base-content/70'>
+                                &ldquo;{review.comment}&rdquo;
+                            </p>
+                        )}
+                    </div>
+                )}
+
                 {/* Inline Cancel Action */}
                 {onCancel && (
                     <div className='mt-auto flex flex-wrap items-center justify-end gap-2 border-t border-base-300/70 pt-4 font-mulish'>
@@ -281,6 +192,23 @@ const AppointmentCard = ({ appointment, doctor, onCancel, cancelling }) => {
                                 Cancel appointment
                             </button>
                         )}
+                    </div>
+                )}
+
+                {/* Leave Review Action (for completed appointments without a review yet) */}
+                {onReview && !review && (
+                    <div className='mt-auto flex items-center justify-between gap-3 border-t border-base-300/70 pt-4 font-mulish'>
+                        <span className='text-xs text-base-content/60'>
+                            How was your visit?
+                        </span>
+                        <button
+                            type='button'
+                            onClick={() => onReview(appointment, null)}
+                            className='btn btn-primary btn-sm rounded-xl font-outfit shadow-sm shadow-primary/20'
+                        >
+                            <FaStar className='text-xs' />
+                            Leave a review
+                        </button>
                     </div>
                 )}
             </div>

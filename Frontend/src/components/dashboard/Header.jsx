@@ -1,58 +1,6 @@
-// import { FaBars } from "react-icons/fa";
-
-// import useAuth from "../../hooks/useAuth";
-
-// export default function Header({ onMenuClick }) {
-//   const { user, isAdmin } = useAuth();
-
-//   const initials =
-//     user?.name
-//       ?.replace(/^Dr\.?\s+/i, "")
-//       .split(" ")
-//       .map((part) => part[0])
-//       .slice(0, 2)
-//       .join("")
-//       .toUpperCase() || "U";
-
-//   return (
-//     <header className="sticky top-0 z-30 flex h-20 shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 md:px-6">
-//       <div className="flex min-w-0 items-center gap-3">
-//         <button
-//           type="button"
-//           aria-label="Open menu"
-//           onClick={onMenuClick}
-//           className="btn btn-ghost btn-square lg:hidden"
-//         >
-//           <FaBars />
-//         </button>
-//         <div className="min-w-0">
-//           <h2 className="truncate text-xl font-semibold text-slate-800">
-//             {isAdmin ? "Admin Dashboard" : "Doctor Dashboard"}
-//           </h2>
-//           <p className="hidden truncate text-sm text-slate-500 sm:block">
-//             Welcome back! Manage your appointments.
-//           </p>
-//         </div>
-//       </div>
-
-//       <div className="flex items-center gap-3">
-//         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-600">
-//           {initials}
-//         </div>
-
-//         <div className="hidden sm:block">
-//           <p className="text-sm font-semibold">{user?.name}</p>
-//           <p className="text-xs capitalize text-slate-500">{user?.role}</p>
-//         </div>
-//       </div>
-//     </header>
-//   );
-// }
-
-import { FaBars } from 'react-icons/fa'
 import { Link } from 'react-router'
 
-import { PiMoon, PiSun } from 'react-icons/pi'
+import { PiList, PiMoon, PiSun } from 'react-icons/pi'
 import useAuth from '../../hooks/useAuth'
 import useTheme from '../../hooks/useTheme'
 
@@ -80,7 +28,7 @@ export default function Header({ onMenuClick }) {
                     onClick={onMenuClick}
                     className='btn btn-ghost btn-square btn-sm text-base-content/75 lg:hidden'
                 >
-                    <FaBars className='text-lg' />
+                    <PiList size={18} />
                 </button>
 
                 <div className='min-w-0'>
@@ -103,19 +51,19 @@ export default function Header({ onMenuClick }) {
                     title={
                         isDark ? 'Switch to light mode' : 'Switch to dark mode'
                     }
-                    className='btn btn-ghost btn-circle btn-sm text-base-content/70 hover:bg-base-200 hover:text-primary'
+                    className='btn btn-ghost btn-circle p-0.5 text-base-content/70 hover:bg-base-200 hover:text-primary'
                 >
                     {isDark ? (
-                        <PiSun size={20} className='text-base text-warning' />
+                        <PiSun size={24} className='text-base text-warning' />
                     ) : (
-                        <PiMoon size={20} className='text-base' />
+                        <PiMoon size={24} className='text-base' />
                     )}
                 </button>
 
                 {/* Profile Pill */}
                 <Link
                     to={profilePath}
-                    className='flex items-center gap-2.5 rounded-full border border-base-300/80 bg-base-200/70 py-1 pr-3 pl-1 transition-colors hover:border-primary/40 hover:bg-base-200'
+                    className='flex items-center gap-2.5 rounded-full border border-base-300/80 bg-base-200/70 py-1 md:pr-3 pl-1 transition-colors hover:border-primary/40 hover:bg-base-200'
                 >
                     <div className='flex h-9 w-9 items-center justify-center rounded-full bg-primary font-outfit text-xs font-bold text-primary-content shadow-sm'>
                         {initials}

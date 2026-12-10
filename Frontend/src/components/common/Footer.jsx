@@ -1,5 +1,5 @@
 import {
-    PiArrowRightThin,
+    PiArrowRightDuotone,
     PiEnvelopeThin,
     PiFacebookLogoThin,
     PiInstagramLogoThin,
@@ -174,7 +174,7 @@ const Footer = () => {
                         className='mt-5 inline-flex items-center gap-2 text-base font-outfit font-semibold text-primary hover:gap-3'
                     >
                         Contact Us{' '}
-                        <PiArrowRightThin size={24} className='text-xs' />
+                        <PiArrowRightDuotone size={22} className='text-xs' />
                     </Link>
                 </div>
             </div>

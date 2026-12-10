@@ -32,6 +32,8 @@ import ManageSchedule from '../pages/doctor/ManageSchedule'
 import Services from '../pages/doctor/Services'
 
 // Admin dashboard (live API)
+import SymptomChatWidget from '../components/chat/SymptomChatWidget'
+import SmoothScroll from '../components/common/SmoothScroll'
 import AuthLayout from '../layout/AuthLayout'
 import AdminAppointments from '../pages/admin/AdminAppointments'
 import AdminDashboard from '../pages/admin/AdminDashboard'
@@ -42,9 +44,11 @@ import AdminUsers from '../pages/admin/AdminUsers'
 
 const PublicLayout = () => (
     <>
+        <SmoothScroll />
         <Navbar />
         <Outlet />
         <Footer />
+        <SymptomChatWidget />
     </>
 )
 
@@ -133,6 +137,7 @@ const router = createBrowserRouter([
         element: (
             <RequireAuth roles={['doctor']}>
                 <DashboardLayout />
+                <SymptomChatWidget />
             </RequireAuth>
         ),
         errorElement: <RouteError />,
@@ -172,6 +177,7 @@ const router = createBrowserRouter([
         element: (
             <RequireAuth roles={['admin']}>
                 <DashboardLayout />
+                <SymptomChatWidget />
             </RequireAuth>
         ),
         errorElement: <RouteError />,
